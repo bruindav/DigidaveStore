@@ -6,6 +6,7 @@
 <!-- fix-31: help-link bij Mijn Huis Handleiding -->
 <!-- fix-33: MijnEnergie toegevoegd aan Thuis & financiën, met help-link en screenshots (voorbeelddata) -->
 <!-- fix-32: NatUtrecht Trainersapp met demo-account toegevoegd aan Vrijwilligers & vereniging -->
+<!-- fix-34: DigiVoice (spraakrecorder met transcriptie, verslagen, memo's en activiteitenlog) toegevoegd aan Handige tools -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -342,6 +343,9 @@ const P = [
     desc:"Rustige PDF-lezer zonder reclame. Open een PDF, ook rechtstreeks vanuit je bank-app, zoom in om kleine letters te lezen en sla hem op in de map die je zelf kiest. Zet er aantekeningen op met pen, lijn, ovaal, rechthoek of tekst, ook op beveiligde bankafschriften. Je bestanden blijven op je eigen toestel; voor Android is er ook een app die je als standaard PDF-lezer instelt.",
     tags:["PWA","pdf.js","Lokaal","Android"],
     shots:{ dir:"pdfreader", captions:["Startscherm: PDF openen","Bankafschrift lezen, met zoomen en opslaan","Aantekeningen maken met pen, rechthoek en tekst","Opslaan met of zonder aantekeningen, in een map naar keuze"] } },
+  { cat:"hulp", name:"DigiVoice", repo:"digivoice", url:"https://claude.ai/artifact/WthE8GctT6vMCd8fsZLR3p", help:"https://claude.ai/artifact/WthE8GctT6vMCd8fsZLR3p#help", status:"proto",
+    desc:"AI-spraakrecorder voor vergaderingen, interviews en gesprekken. Neem op met live transcriptie, lees het gesprek letterlijk terug, benoem de sprekers en laat per type gesprek een verslag maken: vergaderverslag met besluiten en acties, interviewverslag of gespreksverslag. Stel vragen over het gesprek en exporteer naar Word of Confluence. Ook voor korte memo's en een activiteitenlog met herinnering elk half uur. Gesprekken worden nergens bewaard; memo's en log blijven op je eigen toestel. Werkt binnen Claude; op je telefoon open je hem in Chrome.",
+    tags:["Claude","AI","HTML/JS","Lokaal"] },
   { cat:"hulp", name:"Zonzoeker", repo:"zonzoeker", help:"https://bruindav.github.io/zonzoeker/#help", status:"live",
     desc:"Vergelijkt Europese steden op het actuele weer en laat zien waar de zon schijnt, met per stad een verwachting voor tien dagen.",
     tags:["HTML/JS","Weer-API"],
