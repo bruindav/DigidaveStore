@@ -7,6 +7,7 @@
 <!-- fix-33: MijnEnergie toegevoegd aan Thuis & financiën, met help-link en screenshots (voorbeelddata) -->
 <!-- fix-32: NatUtrecht Trainersapp met demo-account toegevoegd aan Vrijwilligers & vereniging -->
 <!-- fix-34: DigiVoice (spraakrecorder met transcriptie, verslagen, memo's en activiteitenlog) toegevoegd aan Handige tools -->
+<!-- fix-35: Mijn Zaken online gezet: nieuwe beschrijving, help-link en screenshots (voorbeelddata) -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -327,9 +328,10 @@ const P = [
     desc:"Fotobeheer voor een archief van zo'n 50.000 foto's, in twee delen. Op de laptop orden je albums, tag, draai en verbeter je foto's en spoor je dubbele foto's op. Met de Foto App op je telefoon bekijk je je foto's per jaar of album, ook als diavoorstelling op de tv via Chromecast, en ruim je op: markeer foto's als weg of houden en verplaats ze tussen albums. Er wordt nooit iets automatisch verwijderd; op de laptop controleer je eerst de lijst. Inloggen met Google, alleen voor eigen gebruik.",
     tags:["Python","Flask","SQLite","Google Drive","Chromecast"],
     shots:{ dir:"myphoto", captions:["Foto App: kies een jaar of map","Alle mappen van een jaar","Foto's bekijken, met diavoorstelling en naar de tv","Album met de beste foto's"] } },
-  { cat:"thuis", name:"Mijn Zaken", repo:"mypersonal", url:"https://raw.githack.com/bruindav/mypersonal/b91d3f99e8dff746f62b3dd04938da06e2082ab5/index.html", label:"Open testversie", status:"proto",
-    desc:"Beveiligde kluis voor belangrijke gegevens die een ander nodig heeft als ik het zelf niet meer kan vertellen, zoals adressen en bankzaken.",
-    tags:["Firebase","Versleuteld"] },
+  { cat:"thuis", name:"Mijn Zaken", repo:"mypersonal", help:"https://bruindav.github.io/mypersonal/help.html", status:"live",
+    desc:"Beveiligde kluis voor gegevens die een ander nodig heeft als ik het zelf niet meer kan vertellen: adressen, bankzaken en belangrijke notities. Daarnaast lees je de bij- en afschrijvingen van al je rekeningen en je creditcard in (TXT, Excel, CSV of PDF-afschrift) en zie je per jaar je vaste en variabele inkomsten en uitgaven, per categorie en vergeleken met vorig jaar. Alles wordt in je eigen browser versleuteld met een hoofdwachtwoord. Alleen voor eigen gebruik en vertrouwde personen.",
+    tags:["Firebase","Versleuteld","PDF/Excel-import","PWA"],
+    shots:{ dir:"mijnzaken", captions:["Ontgrendelen met het hoofdwachtwoord","Jaaroverzicht: inkomsten, uitgaven en vaste lasten","Inkomsten en uitgaven per maand","Uitgaven per categorie, vergeleken met vorig jaar","Nog te categoriseren: één keuze per tegenpartij"] } },
 
   { cat:"hulp", name:"Locatietracker", help:"https://bruindav.github.io/locatietracker/help.html", repo:"locatietracker", status:"live",
     desc:"Laat altijd zien waar je bent en legt de route vast die je loopt, fietst of rijdt. Plan een route langs wegen en paden met afstand en hoogtemeters; de pijl op de kaart kleurt rood als je de verkeerde kant op gaat. Kies uit kaarten met bewegwijzerde wandel- en fietsroutes. Alles blijft op je eigen apparaat, en voor betrouwbaar opnemen is er ook een Android-app.",
