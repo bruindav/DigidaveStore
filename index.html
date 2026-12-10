@@ -176,6 +176,11 @@ section > p{margin:0 0 16px;color:var(--muted);font-size:14px;max-width:70ch}
 .login code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;color:var(--accent)}
 .login small{display:block;color:var(--muted)}
 .nolink{font-size:13px;color:var(--muted);font-style:italic}
+/* fix-36: privé-apps */
+.prive-tag{font-size:13px;color:var(--muted)}
+.admin-only{display:none}
+body.admin .admin-only{display:contents}
+body.admin .prive-tag{display:none}
 footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px}
 footer button{background:none;border:0;padding:0;font:inherit;color:var(--muted);text-decoration:underline dotted;cursor:pointer}
 footer button:hover{color:var(--ink)}
@@ -357,10 +362,10 @@ const P = [
     desc:"3D-schroevenpuzzel: draai de schroeven uit een speelgoedauto, poppenhuis, poppetje, boot, olifant of popcornmachine en sorteer ze per kleur in dozen. Onderdelen vallen eraf zodra ze los zijn, en dieper in het model zit nog meer binnenwerk. Na elk level vliegen alle schroeven er met vuurwerk uit. Met boosters, steeds moeilijkere levels en volledig scherm op je telefoon.",
     tags:["Three.js","3D","PWA"],
     shots:{ dir:"screwgame", captions:["Speelgoedauto met dozen per kleur en de reserve","Poppenhuis met zonnepanelen, ramen en bloembak","Poppetje met bodywarmer, rugzak en pet"] } },
-  { cat:"persoonlijk", name:"In memoriam Hester", repo:"Hester", status:"live",
+  { cat:"persoonlijk", name:"In memoriam Hester", repo:"Hester", status:"live", prive:true,
     desc:"Herdenkingspagina voor mijn vriendin Hester.",
     tags:["HTML"] },
-  { cat:"persoonlijk", name:"Familieweekend Oldenburg", repo:"verassingsweekend", status:"live",
+  { cat:"persoonlijk", name:"Familieweekend Oldenburg", repo:"verassingsweekend", status:"live", prive:true,
     desc:"Reisverslag van het verrassingsweekend naar Oldenburg, met reisdagboek, stamboom en familiegeschiedenis.",
     tags:["HTML"] }
 ];
@@ -393,10 +398,16 @@ const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'
 function card(p){
   const status = p.status === "live" ? '<span class="status live">Online</span>' : p.status === "lokaal" ? '<span class="status local">Lokaal</span>' : '<span class="status proto">Prototype</span>';
   const href = p.url || (p.repo && !p.nolink ? PAGES + p.repo + "/" : "");
-  const actions = [
-    href ? `<a class="open" href="${href}" target="_blank" rel="noopener">${esc(p.label || "Open app")} ↗</a>` : `<span class="nolink">${esc(p.nolink||"")}</span>`,
+  const openA = href ? `<a class="open" href="${href}" target="_blank" rel="noopener">${esc(p.label || "Open app")} ↗</a>` : `<span class="nolink">${esc(p.nolink||"")}</span>`;
+  const codeA = p.repo ? `<a class="repo" href="${GH}${p.repo}" target="_blank" rel="noopener">Code</a>` : "";
+  // fix-36: privé-apps zijn zichtbaar, maar alleen de beheerder ziet de links
+  const actions = p.prive ? [
+    `<span class="prive-tag">🔒 Privé, niet openbaar</span>`,
+    `<span class="admin-only">${openA}${codeA}</span>`
+  ].join("") : [
+    openA,
     p.demo ? `<a class="open demo" href="${p.demo}" target="_blank" rel="noopener">Probeer de demo ↗</a>` : "",
-    p.repo ? `<a class="repo" href="${GH}${p.repo}" target="_blank" rel="noopener">Code</a>` : ""
+    codeA
   ].join("");
   return `<article class="card">
     <div class="card-top"><h3>${esc(p.name)}</h3>${status}</div>
