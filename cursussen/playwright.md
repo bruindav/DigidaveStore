@@ -17,12 +17,10 @@ De oefeningen gebruiken apps van [DigidaveStore](https://bruindav.github.io/Digi
 | 1–3 | [DigidaveStore](https://bruindav.github.io/DigidaveStore/) | Eenvoudige pagina met groepen, kaarten en links: ideaal om te beginnen |
 | 3–4 | [QR Lezer](https://bruindav.github.io/qr-lezer/) | Eén duidelijke functie, inclusief bestand uploaden |
 | 5–6 | [Mijn Tuin, demo](https://bruindav.github.io/mijntuinplanten/?demo) | Meer schermen en formulieren: geschikt voor Page Objects. De demo werkt zonder inloggen |
-| 7 | [HoornaarZoeken](https://bruindav.github.io/HornetApp/) | Kaart (Leaflet), inloggen en netwerkverkeer |
+| 7 | [HoornaarZoeken, demo](https://bruindav.github.io/HornetApp/#demo) | Kaart (Leaflet), inloggen met het demo-account en netwerkverkeer |
 | 8 + eind | [Operationeel Portaal Scheepvaart](https://bruindav.github.io/DigidaveStore/prototypes/operationeel-portaal.html) | Lijkt het meest op ons werk: modules, formulieren, rollen |
 
-> **Let op:** voor een deel van de oefeningen in module 7 is een account nodig. We zoeken nog uit hoe iedereen daar kan oefenen. Kun je niet inloggen, doe dan het deel van de oefening dat zonder account kan.
-
-**Spelregel:** deze apps draaien met echte gegevens. Schrijf geen tests die gegevens aanmaken, wijzigen of wissen, tot je in module 7 leert hoe je dat veilig doet (mocken). Uitzondering is de demo van Mijn Tuin: die tuin is fictief en staat alleen in het geheugen, dus daar mag je alles wijzigen. Na verversen staat alles weer zoals het was.
+**Spelregel:** deze apps draaien met echte gegevens. Ook het demo-account van HoornaarZoeken is een echt account dat alle cursisten delen. Schrijf geen tests die gegevens aanmaken, wijzigen of wissen, tot je in module 7 leert hoe je dat veilig doet (mocken). Uitzondering is de demo van Mijn Tuin: die tuin is fictief en staat alleen in het geheugen, dus daar mag je alles wijzigen. Na verversen staat alles weer zoals het was.
 
 **Voorbereiding**
 
@@ -411,8 +409,9 @@ Na deze module test je apps met een login, controleer en vervals je netwerkverke
 Zet de gegevens van je testaccount in een bestand `.env` (en voeg `.env` toe aan `.gitignore`!):
 
 ```bash
-TEST_EMAIL=test@voorbeeld.nl
-TEST_WACHTWOORD=...
+# demo-account van HoornaarZoeken
+TEST_EMAIL=demo@hoornaarzoeken.nl
+TEST_WACHTWOORD=Demo2026
 ```
 
 Installeer `npm i -D dotenv` en zet bovenaan `playwright.config.ts`: `import 'dotenv/config';`. In je code gebruik je dan `process.env.TEST_EMAIL!`. Gebruik nooit een beheerdersaccount voor tests.
@@ -427,15 +426,22 @@ import { test as setup, expect } from '@playwright/test';
 
 setup('inloggen', async ({ page }) => {
   await page.goto('/HornetApp/');
-  await page.getByLabel('E-mail').fill(process.env.TEST_EMAIL!);
-  await page.getByLabel('Wachtwoord').fill(process.env.TEST_WACHTWOORD!);
-  await page.getByRole('button', { name: 'Inloggen' }).click();
-  await expect(page.getByText('Uitloggen')).toBeVisible();
+  await page.getByPlaceholder('E-mailadres').fill(process.env.TEST_EMAIL!);
+  await page.getByPlaceholder('Wachtwoord').fill(process.env.TEST_WACHTWOORD!);
+  // er staan twee knoppen 'Inloggen' (tabblad en verzendknop): zoek binnen het inlogpaneel
+  await page.locator('#panel-login').getByRole('button', { name: 'Inloggen', exact: true }).click();
+  await expect(page.getByTitle('Uitloggen')).toBeVisible();
   await page.context().storageState({ path: 'playwright/.auth/user.json', indexedDB: true });
 });
 ```
 
 In de config maak je een project `setup` en laat je andere projecten daarvan afhangen met `dependencies: ['setup']` en `use: { storageState: 'playwright/.auth/user.json' }`. Zet `playwright/.auth` ook in `.gitignore`. **Let op:** Firebase Auth bewaart de sessie in IndexedDB, daarom staat `indexedDB: true` erbij.
+
+**Het demo-account van HoornaarZoeken**
+
+- Bij het starten toont de app voor het demo-account een welkomstvenster. Sluit dat in elke test eerst, bijvoorbeeld in een `beforeEach`: `await page.getByRole('button', { name: /Expert modus/ }).click();`
+- Snelle route zonder setup-test: `await page.goto('/HornetApp/#demo')` logt automatisch in met het demo-account. Handig om te verkennen; de setup-test hierboven leer je voor apps zonder zo'n snelkoppeling.
+- Het demo-account is een echt account dat alle cursisten delen. Wat je aanmaakt, wordt echt opgeslagen. Het krijgt een 🧪-markering en telt niet mee in de overzichten, maar andere cursisten zien het wel. Ruim op wat je test aanmaakt, en reken niet op een vast aantal markers.
 
 ### 7.3 Netwerk controleren en vervalsen
 
@@ -465,13 +471,11 @@ Mocken is dé manier om situaties te testen die je in het echt moeilijk kunt opw
 
 ### Oefening 7 – HoornaarZoeken
 
-1. Zorg voor een testaccount met de laagste rol en zet de gegevens in `.env`.
+1. Zet de gegevens van het demo-account in `.env` (zie 7.1).
 2. Bouw de storage-state-setup uit 7.2 en controleer dat een test direct ingelogd start.
-3. Test dat er markers op de kaart verschijnen en dat een klik op een marker de details van een waarneming toont.
+3. Test dat er markers op de kaart verschijnen (het demo-gebied is Wageningen en Rhenen) en dat een klik op een marker de details toont.
 4. Blokkeer de kaarttegels met `page.route` en controleer dat de app nog bruikbaar blijft.
-5. Uitdaging: test dat een gebruiker met de laagste rol géén beheerknoppen ziet (rolgebaseerde toegang).
-
-*Geen account?* Doe opdracht 4 en de oefeningen met `page.route` uit 7.3 op de pagina's die zonder inloggen werken, en oefen 7.4 met de links in DigidaveStore die een nieuw tabblad openen.
+5. Uitdaging: het demo-account is coördinator, geen admin. Test dat het onder *Beheer* het tabblad *Overzicht* wel ziet, maar *Gebruikers*, *CSV Import* en *GBIF Sync* niet.
 
 ## Module 8 – Een echte testsuite: configuratie en CI
 

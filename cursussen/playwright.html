@@ -75,7 +75,7 @@ footer{grid-column:2;color:var(--muted);font-size:14px;border-top:1px solid var(
     <h1>Cursus Playwright</h1>
     <p class="lead">Van je eerste test tot een complete testsuite. Acht modules met uitleg, voorbeeldcode en oefeningen op echte webapps. Je voortgang in de checklists wordt in deze browser onthouden.</p>
   </header>
-  <nav class="toc" aria-label="Inhoud"><strong>Inhoud</strong><ol><li><a href="#hoe-deze-cursus-werkt">Hoe deze cursus werkt</a></li><li><a href="#module-1-installatie-en-je-eerste-test">Module 1 – Installatie en je eerste test</a></li><li><a href="#module-2-locators-en-acties">Module 2 – Locators en acties</a></li><li><a href="#module-3-assertions-en-automatisch-wachten">Module 3 – Assertions en automatisch wachten</a></li><li><a href="#module-4-tests-structureren-groepen-hooks-en-fixtures">Module 4 – Tests structureren: groepen, hooks en fixtures</a></li><li><a href="#module-5-debuggen-codegen-en-de-trace-viewer">Module 5 – Debuggen, codegen en de trace viewer</a></li><li><a href="#module-6-het-page-object-model">Module 6 – Het Page Object Model</a></li><li><a href="#module-7-moeilijkere-situaties-inloggen-netwerk-en-kaarten">Module 7 – Moeilijkere situaties: inloggen, netwerk en kaarten</a></li><li><a href="#module-8-een-echte-testsuite-configuratie-en-ci">Module 8 – Een echte testsuite: configuratie en CI</a></li><li><a href="#eindopdracht-een-testsuite-voor-een-volledige-werkstroom">Eindopdracht – een testsuite voor een volledige werkstroom</a></li><li><a href="#spiekbrief">Spiekbrief</a></li></ol></nav>
+  <nav class="toc" aria-label="Inhoud"><strong>Inhoud</strong><ol><li><a href="#hoe-deze-cursus-werkt">Hoe deze cursus werkt</a></li><li><a href="#module-1-installatie-en-je-eerste-test">Module 1 – Installatie en je eerste test</a></li><li><a href="#module-2-locators-en-acties">Module 2 – Locators en acties</a></li><li><a href="#module-3-assertions-en-automatisch-wachten">Module 3 – Assertions en automatisch wachten</a></li><li><a href="#module-4-tests-structureren-groepen-hooks-en-fixtures">Module 4 – Tests structureren: groepen, hooks en fixtures</a></li><li><a href="#module-5-debuggen-codegen-en-de-trace-viewer">Module 5 – Debuggen, codegen en de trace viewer</a></li><li><a href="#module-6-het-page-object-model">Module 6 – Het Page Object Model</a></li><li><a href="#module-7-moeilijkere-situaties-inloggen-netwerk-en-kaarten">Module 7 – Moeilijkere situaties: inloggen, netwerk en kaarten</a></li><li><a href="#demo-account-van-hoornaarzoeken">demo-account van HoornaarZoeken</a></li></ol></nav>
   <main id="inhoud">
 <h2 id="hoe-deze-cursus-werkt">Hoe deze cursus werkt</h2>
 <p>In 8 modules ga je van je eerste test naar een complete Playwright-testsuite in TypeScript die automatisch draait bij elke push naar GitHub. Elke module heeft drie delen: <strong>uitleg</strong>, <strong>voorbeeldcode</strong> en een <strong>oefening op een echte webapp</strong>. Reken op 1 tot 2 uur per module.</p>
@@ -113,8 +113,8 @@ footer{grid-column:2;color:var(--muted);font-size:14px;border-top:1px solid var(
 </tr>
 <tr>
 <td>7</td>
-<td><a href="https://bruindav.github.io/HornetApp/">HoornaarZoeken</a></td>
-<td>Kaart (Leaflet), inloggen en netwerkverkeer</td>
+<td><a href="https://bruindav.github.io/HornetApp/#demo">HoornaarZoeken, demo</a></td>
+<td>Kaart (Leaflet), inloggen met het demo-account en netwerkverkeer</td>
 </tr>
 <tr>
 <td>8 + eind</td>
@@ -123,10 +123,7 @@ footer{grid-column:2;color:var(--muted);font-size:14px;border-top:1px solid var(
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Let op:</strong> voor een deel van de oefeningen in module 7 is een account nodig. We zoeken nog uit hoe iedereen daar kan oefenen. Kun je niet inloggen, doe dan het deel van de oefening dat zonder account kan.</p>
-</blockquote>
-<p><strong>Spelregel:</strong> deze apps draaien met echte gegevens. Schrijf geen tests die gegevens aanmaken, wijzigen of wissen, tot je in module 7 leert hoe je dat veilig doet (mocken). Uitzondering is de demo van Mijn Tuin: die tuin is fictief en staat alleen in het geheugen, dus daar mag je alles wijzigen. Na verversen staat alles weer zoals het was.</p>
+<p><strong>Spelregel:</strong> deze apps draaien met echte gegevens. Ook het demo-account van HoornaarZoeken is een echt account dat alle cursisten delen. Schrijf geen tests die gegevens aanmaken, wijzigen of wissen, tot je in module 7 leert hoe je dat veilig doet (mocken). Uitzondering is de demo van Mijn Tuin: die tuin is fictief en staat alleen in het geheugen, dus daar mag je alles wijzigen. Na verversen staat alles weer zoals het was.</p>
 <p><strong>Voorbereiding</strong></p>
 <ul>
 <li class="t"><label class="task"><input type="checkbox" data-k="t1"> Node.js LTS geïnstalleerd (<code>node -v</code> geeft versie 20 of hoger)</label></li>
@@ -489,8 +486,9 @@ test('zoeken toont alleen de gezochte plant', async ({ page }) =&gt; {
 <p>Na deze module test je apps met een login, controleer en vervals je netwerkverkeer, en kun je omgaan met lastige onderdelen zoals een Leaflet-kaart en pop-ups.</p>
 <h3 id="71-geheimen-buiten-je-code">7.1 Geheimen buiten je code</h3>
 <p>Zet de gegevens van je testaccount in een bestand <code>.env</code> (en voeg <code>.env</code> toe aan <code>.gitignore</code>!):</p>
-<pre data-lang="bash"><code>TEST_EMAIL=test@voorbeeld.nl
-TEST_WACHTWOORD=...
+<pre data-lang="bash"><code># demo-account van HoornaarZoeken
+TEST_EMAIL=demo@hoornaarzoeken.nl
+TEST_WACHTWOORD=Demo2026
 </code></pre>
 <p>Installeer <code>npm i -D dotenv</code> en zet bovenaan <code>playwright.config.ts</code>: <code>import 'dotenv/config';</code>. In je code gebruik je dan <code>process.env.TEST_EMAIL!</code>. Gebruik nooit een beheerdersaccount voor tests.</p>
 <h3 id="72-een-keer-inloggen-overal-ingelogd-storage-state">7.2 Eén keer inloggen, overal ingelogd (storage state)</h3>
@@ -500,14 +498,21 @@ import { test as setup, expect } from '@playwright/test';
 
 setup('inloggen', async ({ page }) =&gt; {
   await page.goto('/HornetApp/');
-  await page.getByLabel('E-mail').fill(process.env.TEST_EMAIL!);
-  await page.getByLabel('Wachtwoord').fill(process.env.TEST_WACHTWOORD!);
-  await page.getByRole('button', { name: 'Inloggen' }).click();
-  await expect(page.getByText('Uitloggen')).toBeVisible();
+  await page.getByPlaceholder('E-mailadres').fill(process.env.TEST_EMAIL!);
+  await page.getByPlaceholder('Wachtwoord').fill(process.env.TEST_WACHTWOORD!);
+  // er staan twee knoppen 'Inloggen' (tabblad en verzendknop): zoek binnen het inlogpaneel
+  await page.locator('#panel-login').getByRole('button', { name: 'Inloggen', exact: true }).click();
+  await expect(page.getByTitle('Uitloggen')).toBeVisible();
   await page.context().storageState({ path: 'playwright/.auth/user.json', indexedDB: true });
 });
 </code></pre>
 <p>In de config maak je een project <code>setup</code> en laat je andere projecten daarvan afhangen met <code>dependencies: ['setup']</code> en <code>use: { storageState: 'playwright/.auth/user.json' }</code>. Zet <code>playwright/.auth</code> ook in <code>.gitignore</code>. <strong>Let op:</strong> Firebase Auth bewaart de sessie in IndexedDB, daarom staat <code>indexedDB: true</code> erbij.</p>
+<p><strong>Het demo-account van HoornaarZoeken</strong></p>
+<ul>
+<li>Bij het starten toont de app voor het demo-account een welkomstvenster. Sluit dat in elke test eerst, bijvoorbeeld in een <code>beforeEach</code>: <code>await page.getByRole('button', { name: /Expert modus/ }).click();</code></li>
+<li>Snelle route zonder setup-test: <code>await page.goto('/HornetApp/#demo')</code> logt automatisch in met het demo-account. Handig om te verkennen; de setup-test hierboven leer je voor apps zonder zo'n snelkoppeling.</li>
+<li>Het demo-account is een echt account dat alle cursisten delen. Wat je aanmaakt, wordt echt opgeslagen. Het krijgt een 🧪-markering en telt niet mee in de overzichten, maar andere cursisten zien het wel. Ruim op wat je test aanmaakt, en reken niet op een vast aantal markers.</li>
+</ul>
 <h3 id="73-netwerk-controleren-en-vervalsen">7.3 Netwerk controleren en vervalsen</h3>
 <pre data-lang="ts"><code>// wachten op een verzoek en het antwoord controleren
 const antwoord = page.waitForResponse(r =&gt; r.url().includes('firestore') &amp;&amp; r.status() === 200);
@@ -532,13 +537,12 @@ await page.route('**/tiles/**', route =&gt; route.abort());
 </ul>
 <h3 id="oefening-7-hoornaarzoeken">Oefening 7 – HoornaarZoeken</h3>
 <ol>
-<li>Zorg voor een testaccount met de laagste rol en zet de gegevens in <code>.env</code>.</li>
+<li>Zet de gegevens van het demo-account in <code>.env</code> (zie 7.1).</li>
 <li>Bouw de storage-state-setup uit 7.2 en controleer dat een test direct ingelogd start.</li>
-<li>Test dat er markers op de kaart verschijnen en dat een klik op een marker de details van een waarneming toont.</li>
+<li>Test dat er markers op de kaart verschijnen (het demo-gebied is Wageningen en Rhenen) en dat een klik op een marker de details toont.</li>
 <li>Blokkeer de kaarttegels met <code>page.route</code> en controleer dat de app nog bruikbaar blijft.</li>
-<li>Uitdaging: test dat een gebruiker met de laagste rol géén beheerknoppen ziet (rolgebaseerde toegang).</li>
+<li>Uitdaging: het demo-account is coördinator, geen admin. Test dat het onder <em>Beheer</em> het tabblad <em>Overzicht</em> wel ziet, maar <em>Gebruikers</em>, <em>CSV Import</em> en <em>GBIF Sync</em> niet.</li>
 </ol>
-<p><em>Geen account?</em> Doe opdracht 4 en de oefeningen met <code>page.route</code> uit 7.3 op de pagina's die zonder inloggen werken, en oefen 7.4 met de links in DigidaveStore die een nieuw tabblad openen.</p>
 <h2 id="module-8-een-echte-testsuite-configuratie-en-ci">Module 8 – Een echte testsuite: configuratie en CI</h2>
 <p>Na deze module heb je een testsuite die op meerdere browsers en schermformaten draait, en automatisch bij elke push op GitHub.</p>
 <h3 id="81-mappenstructuur">8.1 Mappenstructuur</h3>
