@@ -16,13 +16,13 @@ De oefeningen gebruiken apps van [DigidaveStore](https://bruindav.github.io/Digi
 | --- | --- | --- |
 | 1–3 | [DigidaveStore](https://bruindav.github.io/DigidaveStore/) | Eenvoudige pagina met groepen, kaarten en links: ideaal om te beginnen |
 | 3–4 | [QR Lezer](https://bruindav.github.io/qr-lezer/) | Eén duidelijke functie, inclusief bestand uploaden |
-| 5–6 | [Mijn Tuin](https://bruindav.github.io/mijntuin/) | Meer schermen en formulieren: geschikt voor Page Objects |
+| 5–6 | [Mijn Tuin, demo](https://bruindav.github.io/mijntuinplanten/?demo) | Meer schermen en formulieren: geschikt voor Page Objects. De demo werkt zonder inloggen |
 | 7 | [HoornaarZoeken](https://bruindav.github.io/HornetApp/) | Kaart (Leaflet), inloggen en netwerkverkeer |
 | 8 + eind | [Operationeel Portaal Scheepvaart](https://bruindav.github.io/DigidaveStore/prototypes/operationeel-portaal.html) | Lijkt het meest op ons werk: modules, formulieren, rollen |
 
-> **Let op:** voor een deel van de oefeningen in module 5 tot en met 7 is een account nodig. We zoeken nog uit hoe iedereen daar kan oefenen. Kun je niet inloggen, doe dan het deel van de oefening dat zonder account kan.
+> **Let op:** voor een deel van de oefeningen in module 7 is een account nodig. We zoeken nog uit hoe iedereen daar kan oefenen. Kun je niet inloggen, doe dan het deel van de oefening dat zonder account kan.
 
-**Spelregel:** deze apps draaien met echte gegevens. Schrijf geen tests die gegevens aanmaken, wijzigen of wissen, tot je in module 7 leert hoe je dat veilig doet (mocken).
+**Spelregel:** deze apps draaien met echte gegevens. Schrijf geen tests die gegevens aanmaken, wijzigen of wissen, tot je in module 7 leert hoe je dat veilig doet (mocken). Uitzondering is de demo van Mijn Tuin: die tuin is fictief en staat alleen in het geheugen, dus daar mag je alles wijzigen. Na verversen staat alles weer zoals het was.
 
 **Voorbereiding**
 
@@ -287,7 +287,7 @@ Na deze module vind je binnen een paar minuten uit waarom een test faalt, en laa
 ### 5.1 Codegen: opnemen in plaats van typen
 
 ```bash
-npx playwright codegen https://bruindav.github.io/mijntuin/
+npx playwright codegen "https://bruindav.github.io/mijntuinplanten/?demo"
 ```
 
 Je klikt door de app; Playwright schrijft de code mee. Handig als startpunt, maar **altijd nabewerken**: codegen voegt geen of weinig `expect`s toe, kiest soms zwakke locators en neemt elke misklik op. In VS Code kan hetzelfde met *Record new* in het Testing-paneel.
@@ -320,12 +320,12 @@ Playwright vertelt je drie dingen: welke locator, wat het verwachtte en wat het 
 
 ### Oefening 5 – Mijn Tuin
 
-1. Neem met codegen een korte route op: naar het plantenoverzicht en één plant openen (inloggen alleen als je een account hebt).
+1. Neem met codegen een korte route op in de demo van Mijn Tuin: naar het tabblad Planten, zoek een plant en open die.
 2. Bewerk de opname: verbeter zwakke locators, haal misklikken weg en voeg minstens 3 `expect`s toe.
 3. Maak de test bewust kapot (verkeerde verwachte tekst), draai hem met `--trace on` en zoek in de trace de stap waar het misgaat.
-4. Uitdaging: open de trace, ga naar het tabblad Network en zoek een verzoek naar Firestore. Wat zie je?
+4. Uitdaging: open de trace en ga naar het tabblad Network. De demo gebruikt geen Firestore, maar haalt wel plantfoto's op bij api.inaturalist.org. Zoek zo'n verzoek: welke statuscode krijgt het?
 
-*Let op:* zet nooit een wachtwoord in je testcode. In module 7 leer je hoe het netjes moet.
+*Tip:* start je test altijd op het adres met `?demo` erachter. De knop *Bekijk de demo* op het startscherm doet hetzelfde, maar het adres is sneller en betrouwbaarder. En zet nooit een wachtwoord in je testcode; in module 7 leer je hoe het netjes moet.
 
 ## Module 6 – Het Page Object Model
 
@@ -344,16 +344,17 @@ import { type Page, type Locator } from '@playwright/test';
 export class PlantenPagina {
   readonly page: Page;
   readonly zoekveld: Locator;
-  readonly plantkaarten: Locator;
+  readonly plantrijen: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.zoekveld = page.getByPlaceholder('Zoek plant');
-    this.plantkaarten = page.getByRole('listitem');
+    this.zoekveld = page.getByPlaceholder('Zoek op naam');
+    this.plantrijen = page.locator('#plantList .plant-row');
   }
 
   async open() {
-    await this.page.goto('/mijntuin/');
+    await this.page.goto('/mijntuinplanten/?demo');
+    await this.page.getByRole('tab', { name: 'Planten' }).click();
   }
 
   async zoek(naam: string) {
@@ -361,7 +362,7 @@ export class PlantenPagina {
   }
 
   kaart(naam: string): Locator {
-    return this.plantkaarten.filter({ hasText: naam });
+    return this.plantrijen.filter({ hasText: naam });
   }
 }
 ```
@@ -379,7 +380,7 @@ test('zoeken toont alleen de gezochte plant', async ({ page }) => {
 });
 ```
 
-De locators in dit voorbeeld zijn ter illustratie: zoek met codegen of DevTools uit hoe de echte elementen heten.
+**Waarom hier CSS?** De plantenlijst in Mijn Tuin bestaat uit gewone `div`-elementen zonder rol, dus `getByRole('listitem')` vindt niets. Dan is een CSS-locator de enige keuze. Netter is een `data-testid` in de app, zodat je `getByTestId('plant-rij')` kunt gebruiken: precies het soort afspraak dat je met een ontwikkelteam maakt.
 
 **TypeScript-opfrisser:** `class` is een bouwtekening, `constructor` wordt uitgevoerd bij `new`, `readonly` betekent ‘niet meer overschrijven’, en `: string` of `: Locator` vertelt welk type iets is.
 
@@ -392,10 +393,14 @@ De locators in dit voorbeeld zijn ter illustratie: zoek met codegen of DevTools 
 
 ### Oefening 6 – Mijn Tuin herbouwen
 
-1. Maak een map `pages/` met minstens twee Page Objects voor Mijn Tuin, bijvoorbeeld het plantenoverzicht en de tuinplattegrond of het bloeiwiel.
+1. Maak een map `pages/` met minstens twee Page Objects voor Mijn Tuin: het tabblad Planten (zoeken, sorteren, een plant openen) en het tabblad Tuin (tuindelen en het maandwiel).
 2. Herschrijf je test uit module 5 zodat er geen enkele `getBy...` meer in het testbestand staat.
-3. Schrijf 3 nieuwe tests die alleen de Page Objects gebruiken (bijv. zoeken, een plant openen, wisselen tussen maanden in het bloeiwiel).
-4. Uitdaging: maak een fixture die je Page Objects levert, en vergelijk hoe leesbaar je test nu is ten opzichte van de codegen-versie.
+3. Schrijf 3 nieuwe tests die alleen de Page Objects gebruiken, bijvoorbeeld:
+    - een plant openen en controleren dat het venster *Plant bewerken* verschijnt;
+    - wisselen tussen de tuindelen Voortuin, Achtertuin en Moestuin achter de schuur;
+    - in het maandwiel een maand kiezen en controleren dat die maand in het midden staat (de maanden zijn tekst zonder rol: `page.locator('#wheel').getByText('jun', { exact: true })`).
+4. Uitdaging: voeg in de demo met de +-knop een plant toe en controleer dat het aantal in de kop van de plantenlijst met één omhooggaat. Dat mag hier, want de demo bewaart niets.
+5. Uitdaging: maak een fixture die je Page Objects levert, en vergelijk hoe leesbaar je test nu is ten opzichte van de codegen-versie.
 
 ## Module 7 – Moeilijkere situaties: inloggen, netwerk en kaarten
 

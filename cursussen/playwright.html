@@ -108,8 +108,8 @@ footer{grid-column:2;color:var(--muted);font-size:14px;border-top:1px solid var(
 </tr>
 <tr>
 <td>5–6</td>
-<td><a href="https://bruindav.github.io/mijntuin/">Mijn Tuin</a></td>
-<td>Meer schermen en formulieren: geschikt voor Page Objects</td>
+<td><a href="https://bruindav.github.io/mijntuinplanten/?demo">Mijn Tuin, demo</a></td>
+<td>Meer schermen en formulieren: geschikt voor Page Objects. De demo werkt zonder inloggen</td>
 </tr>
 <tr>
 <td>7</td>
@@ -124,9 +124,9 @@ footer{grid-column:2;color:var(--muted);font-size:14px;border-top:1px solid var(
 </tbody>
 </table>
 <blockquote>
-<p><strong>Let op:</strong> voor een deel van de oefeningen in module 5 tot en met 7 is een account nodig. We zoeken nog uit hoe iedereen daar kan oefenen. Kun je niet inloggen, doe dan het deel van de oefening dat zonder account kan.</p>
+<p><strong>Let op:</strong> voor een deel van de oefeningen in module 7 is een account nodig. We zoeken nog uit hoe iedereen daar kan oefenen. Kun je niet inloggen, doe dan het deel van de oefening dat zonder account kan.</p>
 </blockquote>
-<p><strong>Spelregel:</strong> deze apps draaien met echte gegevens. Schrijf geen tests die gegevens aanmaken, wijzigen of wissen, tot je in module 7 leert hoe je dat veilig doet (mocken).</p>
+<p><strong>Spelregel:</strong> deze apps draaien met echte gegevens. Schrijf geen tests die gegevens aanmaken, wijzigen of wissen, tot je in module 7 leert hoe je dat veilig doet (mocken). Uitzondering is de demo van Mijn Tuin: die tuin is fictief en staat alleen in het geheugen, dus daar mag je alles wijzigen. Na verversen staat alles weer zoals het was.</p>
 <p><strong>Voorbereiding</strong></p>
 <ul>
 <li class="t"><label class="task"><input type="checkbox" data-k="t1"> Node.js LTS geïnstalleerd (<code>node -v</code> geeft versie 20 of hoger)</label></li>
@@ -362,7 +362,7 @@ export { expect } from '@playwright/test';
 <h2 id="module-5-debuggen-codegen-en-de-trace-viewer">Module 5 – Debuggen, codegen en de trace viewer</h2>
 <p>Na deze module vind je binnen een paar minuten uit waarom een test faalt, en laat je Playwright het eerste concept van een test voor je opnemen.</p>
 <h3 id="51-codegen-opnemen-in-plaats-van-typen">5.1 Codegen: opnemen in plaats van typen</h3>
-<pre data-lang="bash"><code>npx playwright codegen https://bruindav.github.io/mijntuin/
+<pre data-lang="bash"><code>npx playwright codegen &quot;https://bruindav.github.io/mijntuinplanten/?demo&quot;
 </code></pre>
 <p>Je klikt door de app; Playwright schrijft de code mee. Handig als startpunt, maar <strong>altijd nabewerken</strong>: codegen voegt geen of weinig <code>expect</code>s toe, kiest soms zwakke locators en neemt elke misklik op. In VS Code kan hetzelfde met <em>Record new</em> in het Testing-paneel.</p>
 <h3 id="52-debugmogelijkheden">5.2 Debugmogelijkheden</h3>
@@ -413,12 +413,12 @@ video: 'retain-on-failure',
 <p>Playwright vertelt je drie dingen: welke locator, wat het verwachtte en wat het kreeg. Lees altijd eerst de regel <code>Locator:</code> en de <code>Call log</code>. <em>Strict mode violation</em> betekent: je locator vond meerdere elementen, maak hem specifieker.</p>
 <h3 id="oefening-5-mijn-tuin">Oefening 5 – Mijn Tuin</h3>
 <ol>
-<li>Neem met codegen een korte route op: naar het plantenoverzicht en één plant openen (inloggen alleen als je een account hebt).</li>
+<li>Neem met codegen een korte route op in de demo van Mijn Tuin: naar het tabblad Planten, zoek een plant en open die.</li>
 <li>Bewerk de opname: verbeter zwakke locators, haal misklikken weg en voeg minstens 3 <code>expect</code>s toe.</li>
 <li>Maak de test bewust kapot (verkeerde verwachte tekst), draai hem met <code>--trace on</code> en zoek in de trace de stap waar het misgaat.</li>
-<li>Uitdaging: open de trace, ga naar het tabblad Network en zoek een verzoek naar Firestore. Wat zie je?</li>
+<li>Uitdaging: open de trace en ga naar het tabblad Network. De demo gebruikt geen Firestore, maar haalt wel plantfoto's op bij api.inaturalist.org. Zoek zo'n verzoek: welke statuscode krijgt het?</li>
 </ol>
-<p><em>Let op:</em> zet nooit een wachtwoord in je testcode. In module 7 leer je hoe het netjes moet.</p>
+<p><em>Tip:</em> start je test altijd op het adres met <code>?demo</code> erachter. De knop <em>Bekijk de demo</em> op het startscherm doet hetzelfde, maar het adres is sneller en betrouwbaarder. En zet nooit een wachtwoord in je testcode; in module 7 leer je hoe het netjes moet.</p>
 <h2 id="module-6-het-page-object-model">Module 6 – Het Page Object Model</h2>
 <p>Na deze module staan je locators en schermacties op één plek, zodat een wijziging in de app maar één aanpassing in je tests kost. Dit is de standaardopzet in vrijwel elk professioneel testteam.</p>
 <h3 id="61-het-idee">6.1 Het idee</h3>
@@ -430,16 +430,17 @@ import { type Page, type Locator } from '@playwright/test';
 export class PlantenPagina {
   readonly page: Page;
   readonly zoekveld: Locator;
-  readonly plantkaarten: Locator;
+  readonly plantrijen: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.zoekveld = page.getByPlaceholder('Zoek plant');
-    this.plantkaarten = page.getByRole('listitem');
+    this.zoekveld = page.getByPlaceholder('Zoek op naam');
+    this.plantrijen = page.locator('#plantList .plant-row');
   }
 
   async open() {
-    await this.page.goto('/mijntuin/');
+    await this.page.goto('/mijntuinplanten/?demo');
+    await this.page.getByRole('tab', { name: 'Planten' }).click();
   }
 
   async zoek(naam: string) {
@@ -447,7 +448,7 @@ export class PlantenPagina {
   }
 
   kaart(naam: string): Locator {
-    return this.plantkaarten.filter({ hasText: naam });
+    return this.plantrijen.filter({ hasText: naam });
   }
 }
 </code></pre>
@@ -462,7 +463,7 @@ test('zoeken toont alleen de gezochte plant', async ({ page }) =&gt; {
   await expect(planten.kaart('Lavendel')).toBeVisible();
 });
 </code></pre>
-<p>De locators in dit voorbeeld zijn ter illustratie: zoek met codegen of DevTools uit hoe de echte elementen heten.</p>
+<p><strong>Waarom hier CSS?</strong> De plantenlijst in Mijn Tuin bestaat uit gewone <code>div</code>-elementen zonder rol, dus <code>getByRole('listitem')</code> vindt niets. Dan is een CSS-locator de enige keuze. Netter is een <code>data-testid</code> in de app, zodat je <code>getByTestId('plant-rij')</code> kunt gebruiken: precies het soort afspraak dat je met een ontwikkelteam maakt.</p>
 <p><strong>TypeScript-opfrisser:</strong> <code>class</code> is een bouwtekening, <code>constructor</code> wordt uitgevoerd bij <code>new</code>, <code>readonly</code> betekent ‘niet meer overschrijven’, en <code>: string</code> of <code>: Locator</code> vertelt welk type iets is.</p>
 <h3 id="63-vuistregels">6.3 Vuistregels</h3>
 <ul>
@@ -473,9 +474,15 @@ test('zoeken toont alleen de gezochte plant', async ({ page }) =&gt; {
 </ul>
 <h3 id="oefening-6-mijn-tuin-herbouwen">Oefening 6 – Mijn Tuin herbouwen</h3>
 <ol>
-<li>Maak een map <code>pages/</code> met minstens twee Page Objects voor Mijn Tuin, bijvoorbeeld het plantenoverzicht en de tuinplattegrond of het bloeiwiel.</li>
+<li>Maak een map <code>pages/</code> met minstens twee Page Objects voor Mijn Tuin: het tabblad Planten (zoeken, sorteren, een plant openen) en het tabblad Tuin (tuindelen en het maandwiel).</li>
 <li>Herschrijf je test uit module 5 zodat er geen enkele <code>getBy...</code> meer in het testbestand staat.</li>
-<li>Schrijf 3 nieuwe tests die alleen de Page Objects gebruiken (bijv. zoeken, een plant openen, wisselen tussen maanden in het bloeiwiel).</li>
+<li>Schrijf 3 nieuwe tests die alleen de Page Objects gebruiken, bijvoorbeeld:<ul>
+<li>een plant openen en controleren dat het venster <em>Plant bewerken</em> verschijnt;</li>
+<li>wisselen tussen de tuindelen Voortuin, Achtertuin en Moestuin achter de schuur;</li>
+<li>in het maandwiel een maand kiezen en controleren dat die maand in het midden staat (de maanden zijn tekst zonder rol: <code>page.locator('#wheel').getByText('jun', { exact: true })</code>).</li>
+</ul>
+</li>
+<li>Uitdaging: voeg in de demo met de +-knop een plant toe en controleer dat het aantal in de kop van de plantenlijst met één omhooggaat. Dat mag hier, want de demo bewaart niets.</li>
 <li>Uitdaging: maak een fixture die je Page Objects levert, en vergelijk hoe leesbaar je test nu is ten opzichte van de codegen-versie.</li>
 </ol>
 <h2 id="module-7-moeilijkere-situaties-inloggen-netwerk-en-kaarten">Module 7 – Moeilijkere situaties: inloggen, netwerk en kaarten</h2>
