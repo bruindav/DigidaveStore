@@ -6,6 +6,7 @@
 <!-- fix-31: help-link bij Mijn Huis Handleiding -->
 <!-- fix-33: MijnEnergie toegevoegd aan Thuis & financiën, met help-link en screenshots (voorbeelddata) -->
 <!-- fix-32: NatUtrecht Trainersapp met demo-account toegevoegd aan Vrijwilligers & vereniging -->
+<!-- fix-37: Mijn Tuin bijgewerkt: nieuwe beschrijving, help- en demolink -->
 <!-- fix-34: DigiVoice (spraakrecorder met transcriptie, verslagen, memo's en activiteitenlog) toegevoegd aan Handige tools -->
 <html lang="nl">
 <head>
@@ -302,9 +303,9 @@ const P = [
     desc:"Gedeelde agenda voor thuis met maand-, week- en dagweergave, een takenlijst, een roostermodule en elke ochtend een overzicht via Telegram en e-mail.",
     tags:["Firebase","PWA","GitHub Actions"],
     shots:{ dir:"myagenda", captions:["Maandoverzicht","Weekoverzicht","Lijst met aankomende afspraken","Trainingsrooster met invallers","Takenlijst","Agenda's, Google-import en .ics-bestanden"] } },
-  { cat:"thuis", name:"Mijn Tuin", repo:"mijntuinplanten", status:"live",
-    desc:"Houd je tuinplanten bij op een zelfgetekende plattegrond, met plantherkenning en een jaarkalender voor bloei en snoei.",
-    tags:["Firebase","SVG"],
+  { cat:"thuis", name:"Mijn Tuin", help:"https://bruindav.github.io/mijntuinplanten/help.html", demo:"https://bruindav.github.io/mijntuinplanten/?demo", repo:"mijntuinplanten", status:"live",
+    desc:"Houd je tuinplanten bij per tuindeel op een raster met plantvakken, met plantherkenning, foto's per seizoen, AI-advies voor snoeien en bemesten en een jaarkalender. Zonder account te gebruiken op je eigen apparaat.",
+    tags:["Firebase","PWA","AI"],
     shots:{ dir:"mijntuin", captions:["Plantvakken van de voortuin","Alle planten met foto en plantvak","Kalender: wat bloeit er deze maand","Kalender: snoeien, bemesten en bloei per maand","Plant bewerken","Snoei- en bemestmaanden per plant"] } },
   { cat:"thuis", name:"Mijn Huis Handleiding", help:"https://bruindav.github.io/OnzeWoning/help.html", repo:"OnzeWoning", status:"live",
     desc:"Alles over het huis op één plek: per ruimte de installaties en apparaten, met stap-voor-stap uitleg en foto's, onderhoudstaken, facturen, garanties en handleidingen (ook offline te lezen). In gewone taal, zodat ook je partner of een huisoppas kan opzoeken hoe de oven, de tv of de wasmachine werkt. Met een noodkaart voor als er iets misgaat. Inloggen alleen voor huisgenoten; er is ook een demo met voorbeeldgegevens.",
