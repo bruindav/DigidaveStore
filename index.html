@@ -7,6 +7,7 @@
 <!-- fix-33: MijnEnergie toegevoegd aan Thuis & financiën, met help-link en screenshots (voorbeelddata) -->
 <!-- fix-32: NatUtrecht Trainersapp met demo-account toegevoegd aan Vrijwilligers & vereniging -->
 <!-- fix-37: Mijn Tuin bijgewerkt: nieuwe beschrijving, help- en demolink -->
+<!-- fix-38: NatUtrecht Trainersapp: rondleiding langs de 8 epics als screenshots (brede dia's, demodata) -->
 <!-- fix-34: DigiVoice (spraakrecorder met transcriptie, verslagen, memo's en activiteitenlog) toegevoegd aan Handige tools -->
 <html lang="nl">
 <head>
@@ -67,6 +68,7 @@ dialog.viewer::backdrop{background:rgba(6,10,20,.97)}
 .viewer button.x:focus-visible,.viewer button.nav:focus-visible{outline:2px solid #e9a63a}
 .viewer-stage{display:flex;align-items:center;justify-content:center;gap:12px;min-height:0}
 .viewer-stage img{max-height:100%;max-width:min(100%,520px);object-fit:contain;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#111}
+.viewer-stage img.wide{max-width:min(100%,1200px)} /* fix-38: brede dia's */
 .viewer-foot{display:grid;justify-items:center;gap:8px}
 .viewer-cap{text-align:center;font-size:14px;opacity:.9}
 .v-pick{display:none;}
@@ -290,7 +292,8 @@ const P = [
   { cat:"vrijwillig", name:"NatUtrecht Trainersapp", repo:"trainersapp", url:"https://natutrecht-trainersapp.web.app/", help:"https://natutrecht-trainersapp.web.app/help", status:"live",
     desc:"App voor de trainers van zwemvereniging Nat Utrecht. Geef je beschikbaarheid op, zie wie wanneer traint en ruil zelf een training. De coördinator maakt het rooster met vaste trainers en een ritme. Met het jaarplan als tijdlijn, met de opbouw naar wedstrijden, en een trainingslogboek. Trainers loggen in met Google na een uitnodiging; rondkijken kan met het demo-account. Daarin kun je niets opslaan.",
     login:{ email:"DemoTrainer@demo.nu", wachtwoord:"Demo2026", note:"Tijdelijk, zolang de app in de testfase is" },
-    tags:["React","Firebase","PWA"] },
+    tags:["React","Firebase","PWA"],
+    shots:{ dir:"trainersapp", wide:true, preview:[0,3,5], captions:["Rondleiding: de Trainersapp langs de 8 epics","Epic 1 · Basis-app: één app op telefoon en laptop","Epic 2 · Trainingsplan: het seizoensplan per fase","Epic 3 · Roosters: periodes en beschikbaarheid","Epic 3 · Roosters: indelen, publiceren en ruilen","Epic 4 · Overzicht: deze week op één scherm","Epic 5 · Trainersoverleg: notulen en afspraken","Epic 6 · Trainingen: trainingen delen","Epic 7 · Teamregistratie: team, rollen en rechten","Epic 8 · Help en privacy: help, privacy en feedback"] } }, // fix-38
   { cat:"vrijwillig", name:"VvE Administratie", repo:"vve-administratie", status:"live",
     desc:"Leden-, bijdrage- en boekhoudadministratie voor een vereniging van eigenaars, met resultatenrekening, balans en begroting.",
     tags:["Firebase","HTML/JS"] },
@@ -487,6 +490,7 @@ function showShot(){
   const s = vApp.shots, n = s.captions.length;
   vIdx = (vIdx + n) % n;
   document.getElementById("v-img").src = `./screenshots/${s.dir}/${vIdx+1}.jpg`;
+  document.getElementById("v-img").classList.toggle("wide", !!s.wide); // fix-38
   document.getElementById("v-img").alt = s.captions[vIdx];
   document.getElementById("v-cap").textContent = s.captions[vIdx];
   document.getElementById("v-title").textContent = vApp.name;
