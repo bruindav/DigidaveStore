@@ -7,6 +7,7 @@
 <!-- fix-33: MijnEnergie toegevoegd aan Thuis & financiën, met help-link en screenshots (voorbeelddata) -->
 <!-- fix-32: NatUtrecht Trainersapp met demo-account toegevoegd aan Vrijwilligers & vereniging -->
 <!-- fix-37: Mijn Tuin bijgewerkt: nieuwe beschrijving, help- en demolink -->
+<!-- fix-40: Trainersapp-voorbeeld opent altijd bij dia 1 (shots.vanafBegin) -->
 <!-- fix-39: Trainersapp-voorbeeld toont dezelfde schermen als de eerste dia (trainingsplan, Mijn rooster, overzicht) -->
 <!-- fix-38: NatUtrecht Trainersapp: rondleiding langs de 8 epics als screenshots (brede dia's, demodata) -->
 <!-- fix-34: DigiVoice (spraakrecorder met transcriptie, verslagen, memo's en activiteitenlog) toegevoegd aan Handige tools -->
@@ -294,7 +295,7 @@ const P = [
     desc:"App voor de trainers van zwemvereniging Nat Utrecht. Geef je beschikbaarheid op, zie wie wanneer traint en ruil zelf een training. De coördinator maakt het rooster met vaste trainers en een ritme. Met het jaarplan als tijdlijn, met de opbouw naar wedstrijden, en een trainingslogboek. Trainers loggen in met Google na een uitnodiging; rondkijken kan met het demo-account. Daarin kun je niets opslaan.",
     login:{ email:"DemoTrainer@demo.nu", wachtwoord:"Demo2026", note:"Tijdelijk, zolang de app in de testfase is" },
     tags:["React","Firebase","PWA"],
-    shots:{ dir:"trainersapp", wide:true, preview:[2,4,5], captions:["Rondleiding: de Trainersapp langs de 8 epics","Epic 1 · Basis-app: één app op telefoon en laptop","Epic 2 · Trainingsplan: het seizoensplan per fase","Epic 3 · Roosters: periodes en beschikbaarheid","Epic 3 · Roosters: indelen, publiceren en ruilen","Epic 4 · Overzicht: deze week op één scherm","Epic 5 · Trainersoverleg: notulen en afspraken","Epic 6 · Trainingen: trainingen delen","Epic 7 · Teamregistratie: team, rollen en rechten","Epic 8 · Help en privacy: help, privacy en feedback"] } }, // fix-38, fix-39: voorbeeld = schermen van de eerste dia
+    shots:{ dir:"trainersapp", wide:true, vanafBegin:true, preview:[2,4,5], captions:["Rondleiding: de Trainersapp langs de 8 epics","Epic 1 · Basis-app: één app op telefoon en laptop","Epic 2 · Trainingsplan: het seizoensplan per fase","Epic 3 · Roosters: periodes en beschikbaarheid","Epic 3 · Roosters: indelen, publiceren en ruilen","Epic 4 · Overzicht: deze week op één scherm","Epic 5 · Trainersoverleg: notulen en afspraken","Epic 6 · Trainingen: trainingen delen","Epic 7 · Teamregistratie: team, rollen en rechten","Epic 8 · Help en privacy: help, privacy en feedback"] } }, // fix-38, fix-39: voorbeeld = schermen van de eerste dia
   { cat:"vrijwillig", name:"VvE Administratie", repo:"vve-administratie", status:"live",
     desc:"Leden-, bijdrage- en boekhoudadministratie voor een vereniging van eigenaars, met resultatenrekening, balans en begroting.",
     tags:["Firebase","HTML/JS"] },
@@ -511,7 +512,7 @@ document.getElementById("main").addEventListener("click", e => {
     return;
   }
   const b = e.target.closest(".shots button"); if(!b) return;
-  vApp = P.find(p => p.name === b.dataset.app); vIdx = +b.dataset.i;
+  vApp = P.find(p => p.name === b.dataset.app); vIdx = vApp.shots.vanafBegin ? 0 : +b.dataset.i; // fix-40: rondleiding begint altijd bij dia 1
   showShot(); viewer.showModal();
 });
 document.getElementById("v-pick").addEventListener("change", e => {
